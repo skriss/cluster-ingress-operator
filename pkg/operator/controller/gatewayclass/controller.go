@@ -254,6 +254,15 @@ func (r *reconciler) Reconcile(ctx context.Context, request reconcile.Request) (
 	if _, _, err := r.ensureServiceMeshOperatorInstallPlan(ctx, ossmVersion); err != nil {
 		errs = append(errs, err)
 	}
+	if _, _, err := r.ensureEnvoyFilter(ctx, &gatewayclass); err != nil {
+		errs = append(errs, err)
+	}
+	if _, _, err := r.ensureBootstrapConfigMap(ctx, &gatewayclass); err != nil {
+		errs = append(errs, err)
+	}
+	if _, _, err := r.ensureBootstrapVolumeConfigMap(ctx, &gatewayclass); err != nil {
+		errs = append(errs, err)
+	}
 	istioVersion := r.config.IstioVersion
 	if v, ok := gatewayclass.Annotations[istioVersionOverrideAnnotationKey]; ok {
 		istioVersion = v
